@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://b4i4vfewfs1jh"]
 
 [ext_resource type="Script" uid="uid://dgasm5g5pm63s" path="res://scripts/player.gd" id="1_674bt"]
+[ext_resource type="Script" uid="uid://beqfs3v8mgvkm" path="res://assets/weapons/weaponInventory.gd" id="2_insbl"]
+[ext_resource type="Script" uid="uid://3ps13cridbjp" path="res://assets/weapons/weaponController.gd" id="3_rug40"]
+[ext_resource type="Script" uid="uid://dq7c6lfhpnuos" path="res://assets/weapons/weaponNetworkState.gd" id="4_rug40"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_njeo4"]
 radius = 0.25
@@ -19,6 +22,14 @@ height = 1.7
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rug40"]
+properties/0/path = NodePath(".:magAmmo")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:reserveAmmo")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [node name="player" type="CharacterBody3D" unique_id=1460098966]
 unique_name_in_owner = true
@@ -54,3 +65,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4542724, -0.51967925)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1857525754]
 replication_config = SubResource("SceneReplicationConfig_njeo4")
+
+[node name="weaponInventory" type="Node" parent="." unique_id=1958916918]
+script = ExtResource("2_insbl")
+
+[node name="weaponController" type="Node" parent="." unique_id=869244446]
+script = ExtResource("3_rug40")
+
+[node name="weaponNetworkState" type="Node" parent="." unique_id=255424351]
+script = ExtResource("4_rug40")
+
+[node name="serverStateSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1829389047]
+root_path = NodePath("../weaponNetworkState")
+replication_config = SubResource("SceneReplicationConfig_rug40")

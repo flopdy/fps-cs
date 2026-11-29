@@ -16,6 +16,7 @@ func maxLatVectorSize(vec:Vector2, size:float) -> Vector2:
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
+	$serverStateSynchronizer.set_multiplayer_authority(1)
 
 func _ready() -> void:
 	$head/userName.text = self.name

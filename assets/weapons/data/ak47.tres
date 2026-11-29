@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="weaponData" format=3 uid="uid://c4u6bprcaa7hk"]
+
+[ext_resource type="Script" uid="uid://cxm58ahxhjykn" path="res://assets/weapons/data/weaponData.gd" id="1_iw22e"]
+
+[resource]
+script = ExtResource("1_iw22e")
+wpnName = "AK-47"
+damage = 27.0
+rpm = 650.0
+magSize = 30
+reserveAmmo = 90
+reloadTime = 2.5
+fireMode = 2
+price = 2700
+metadata/_custom_type_script = "uid://cxm58ahxhjykn"
