@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://csobi1glgt78m"]
+
+[ext_resource type="Script" uid="uid://bfxa6yh4csq7m" path="res://scripts/speedLabelScript.gd" id="2_rgld7"]
+[ext_resource type="PackedScene" uid="uid://6yj1dc33dbui" path="res://scripts/networkUI.tscn" id="4_j6lu3"]
+[ext_resource type="Script" uid="uid://da0hcl2lh6x31" path="res://scripts/playerSpawner.gd" id="5_tpt06"]
+[ext_resource type="PackedScene" uid="uid://b4i4vfewfs1jh" path="res://assets/player.tscn" id="6_16ffl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cne8d"]
+size = Vector3(100, 0.25, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8pr3"]
+albedo_color = Color(0.38170326, 0.38170323, 0.38170323, 1)
+metallic = 0.91
+roughness = 0.87
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgld7"]
+material = SubResource("StandardMaterial3D_a8pr3")
+size = Vector3(250, 0.25, 250)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_acpop"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_acpop"]
+material = SubResource("StandardMaterial3D_a8pr3")
+size = Vector3(5, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a8pr3"]
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cne8d"]
+albedo_color = Color(0.38170326, 0.38170323, 0.38170323, 1)
+metallic = 0.91
+
+[sub_resource type="BoxMesh" id="BoxMesh_j6lu3"]
+material = SubResource("StandardMaterial3D_cne8d")
+size = Vector3(0.5, 1, 0.5)
+
+[sub_resource type="Environment" id="Environment_acpop"]
+background_mode = 1
+background_color = Color(0.5019608, 0.58431375, 0.627451, 1)
+ambient_light_color = Color(1, 1, 1, 1)
+ssao_intensity = 6.28
+glow_normalized = true
+glow_bloom = 0.15
+fog_light_color = Color(0.5258353, 0.6334538, 0.7201304, 1)
+fog_light_energy = 1.25
+fog_density = 0.0025
+fog_sky_affect = 0.785
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_rgld7"]
+dof_blur_far_distance = 165.66
+dof_blur_far_transition = 928.1
+
+[node name="sandbox" type="Node3D" unique_id=95666226]
+
+[node name="world" type="Node3D" parent="." unique_id=731723504]
+
+[node name="floor" type="StaticBody3D" parent="world" unique_id=1327975156]
+
+[node name="collisionShape" type="CollisionShape3D" parent="world/floor" unique_id=20325805]
+shape = SubResource("BoxShape3D_cne8d")
+
+[node name="mesh" type="MeshInstance3D" parent="world/floor" unique_id=610156603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021075726, -0.125, -0.002122879)
+mesh = SubResource("BoxMesh_rgld7")
+
+[node name="level" type="Node3D" parent="world" unique_id=564880066]
+
+[node name="platform1" type="StaticBody3D" parent="world/level" unique_id=282284134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.85, 0.5, 0)
+
+[node name="coll" type="CollisionShape3D" parent="world/level/platform1" unique_id=528630659]
+shape = SubResource("BoxShape3D_acpop")
+
+[node name="mesh" type="MeshInstance3D" parent="world/level/platform1" unique_id=807954081]
+mesh = SubResource("BoxMesh_acpop")
+
+[node name="platform2" type="StaticBody3D" parent="world/level" unique_id=1794650044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8324585, 1.7319212, -7.2427797)
+
+[node name="coll" type="CollisionShape3D" parent="world/level/platform2" unique_id=2073345088]
+shape = SubResource("BoxShape3D_acpop")
+
+[node name="mesh" type="MeshInstance3D" parent="world/level/platform2" unique_id=1296919788]
+mesh = SubResource("BoxMesh_acpop")
+
+[node name="platform3" type="StaticBody3D" parent="world/level" unique_id=277122404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0103927, 3.4638424, -12.613841)
+
+[node name="coll" type="CollisionShape3D" parent="world/level/platform3" unique_id=110724457]
+shape = SubResource("BoxShape3D_acpop")
+
+[node name="mesh" type="MeshInstance3D" parent="world/level/platform3" unique_id=1725542101]
+mesh = SubResource("BoxMesh_acpop")
+
+[node name="platform4" type="StaticBody3D" parent="world/level" unique_id=1587961326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0207853, 5.367382, -3.5639286)
+
+[node name="coll" type="CollisionShape3D" parent="world/level/platform4" unique_id=1223174501]
+shape = SubResource("BoxShape3D_acpop")
+
+[node name="mesh" type="MeshInstance3D" parent="world/level/platform4" unique_id=68151695]
+mesh = SubResource("BoxMesh_acpop")
+
+[node name="small1" type="StaticBody3D" parent="world/level" unique_id=262624770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3670993, 2.5277371, -10.159367)
+
+[node name="coll" type="CollisionShape3D" parent="world/level/small1" unique_id=1908926662]
+shape = SubResource("BoxShape3D_a8pr3")
+
+[node name="mesh" type="MeshInstance3D" parent="world/level/small1" unique_id=1268575591]
+mesh = SubResource("BoxMesh_j6lu3")
+
+[node name="small2" type="StaticBody3D" parent="world/level" unique_id=109720464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8551805, 4.305122, -8.20245)
+
+[node name="coll" type="CollisionShape3D" parent="world/level/small2" unique_id=690132571]
+shape = SubResource("BoxShape3D_a8pr3")
+
+[node name="mesh" type="MeshInstance3D" parent="world/level/small2" unique_id=1721343373]
+mesh = SubResource("BoxMesh_j6lu3")
+
+[node name="speed" type="Label" parent="world" unique_id=1564156922]
+visible = false
+modulate = Color(0, 0, 0, 1)
+top_level = true
+offset_left = 260.0
+offset_top = 388.0
+offset_right = 949.0
+offset_bottom = 776.0
+text = "hello"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_rgld7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="world" unique_id=1675227723]
+transform = Transform3D(0.5918442, 0.75980765, -0.2690965, 0.19017842, 0.19279262, 0.9626335, 0.78329605, -0.6209054, -0.030395824, 0, 19.064255, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="world" unique_id=314112993]
+environment = SubResource("Environment_acpop")
+camera_attributes = SubResource("CameraAttributesPractical_rgld7")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="world" unique_id=170544948]
+_spawnable_scenes = PackedStringArray("uid://b4i4vfewfs1jh")
+spawn_path = NodePath("..")
+script = ExtResource("5_tpt06")
+networkPlayer = ExtResource("6_16ffl")
+
+[node name="OmniLight3D_1" type="OmniLight3D" parent="world" unique_id=54588254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.043906, 2.0921235, -0.81323147)
+
+[node name="OmniLight3D_2" type="OmniLight3D" parent="world" unique_id=424782326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.46219, 3.517017, -2.9618323)
+
+[node name="OmniLight3D_3" type="OmniLight3D" parent="world" unique_id=1594508167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.549485, 4.274397, -11.00554)
+
+[node name="OmniLight3D_4" type="OmniLight3D" parent="world" unique_id=1895156882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9728742, 6.2728367, -8.343696)
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=926245088]
+
+[node name="networkUI" parent="ui" unique_id=813646757 instance=ExtResource("4_j6lu3")]
+
+[node name="defaultCam" type="Camera3D" parent="." unique_id=1551380559]
+transform = Transform3D(-0.88630635, 0.31244305, -0.34181926, 0, 0.73811203, 0.67467815, 0.46309942, 0.5979715, -0.6541934, -9.343471, 9.416834, -14.910421)
+current = true

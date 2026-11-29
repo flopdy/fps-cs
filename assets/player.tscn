@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b4i4vfewfs1jh"]
+
+[ext_resource type="Script" uid="uid://dgasm5g5pm63s" path="res://scripts/player.gd" id="1_674bt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_njeo4"]
+radius = 0.25
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihr2m"]
+albedo_color = Color(0.6003447, 0.0034644515, 0.92034805, 1)
+disable_receive_shadows = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ihr2m"]
+material = SubResource("StandardMaterial3D_ihr2m")
+radius = 0.25
+height = 1.7
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_njeo4"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="player" type="CharacterBody3D" unique_id=1460098966]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_674bt")
+metadata/groundAcceleration = 25.0
+metadata/groundFriction = 0.9
+metadata/maxGroundSpeed = 5.0
+metadata/jumpVelocity = 5.0
+metadata/mouseSensitivity = 0.25
+metadata/airAcceleration = 5.0
+metadata/airFriction = 1.0
+
+[node name="collisionShape" type="CollisionShape3D" parent="." unique_id=1597944647]
+shape = SubResource("CapsuleShape3D_njeo4")
+debug_color = Color(9.62615e-08, 0.60161084, 0.6926185, 0.41960785)
+
+[node name="mesh" type="MeshInstance3D" parent="." unique_id=646845669]
+mesh = SubResource("CapsuleMesh_ihr2m")
+
+[node name="head" type="Node3D" parent="." unique_id=1722832865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+
+[node name="fpsCam" type="Camera3D" parent="head" unique_id=1936210587]
+fov = 90.0
+
+[node name="userName" type="Label3D" parent="head" unique_id=277469845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48044932, 0)
+text = "user name"
+
+[node name="weaponViewModel" type="Node3D" parent="." unique_id=1759098264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4542724, -0.51967925)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1857525754]
+replication_config = SubResource("SceneReplicationConfig_njeo4")

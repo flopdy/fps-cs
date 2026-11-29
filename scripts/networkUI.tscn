@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://6yj1dc33dbui"]
+
+[ext_resource type="Script" uid="uid://hfef17rvm2mq" path="res://network_ui.gd" id="1_ox1kq"]
+
+[node name="networkUI" type="Control" unique_id=813646757]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ox1kq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1319415311]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="serverButton" type="Button" parent="VBoxContainer" unique_id=1643555825]
+layout_mode = 2
+focus_mode = 0
+text = "server"
+
+[node name="clientButton" type="Button" parent="VBoxContainer" unique_id=2020131340]
+layout_mode = 2
+focus_mode = 0
+text = "client"
+
+[connection signal="pressed" from="VBoxContainer/serverButton" to="." method="_on_server_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/clientButton" to="." method="_on_client_button_pressed"]
